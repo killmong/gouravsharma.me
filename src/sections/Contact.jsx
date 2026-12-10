@@ -25,38 +25,47 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section wrap contact">
-      <div className="contact-lead">
-        <h2>Have a project or a role in mind?</h2>
-        <p>
-          Tell me what you're building. I reply within a day or two, or write to me directly at{" "}
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>.
-        </p>
+    <section id="contact" className="contact">
+      <div className="sky" aria-hidden="true">
+        <span className="cloud c1" /><span className="cloud c2" /><span className="cloud c3" /><span className="cloud c4" />
       </div>
 
-      <form ref={formRef} onSubmit={submit} className="form">
-        <label>
-          <span>Name</span>
-          <input name="name" type="text" autoComplete="name" required />
-        </label>
-        <label>
-          <span>Email</span>
-          <input name="email" type="email" autoComplete="email" required />
-        </label>
-        <label>
-          <span>Message</span>
-          <textarea name="message" rows="5" required />
-        </label>
-        <div className="form-foot">
-          <button className="btn btn-solid" type="submit" disabled={status === "sending"}>
-            {status === "sending" ? "Sending message…" : "Send message"}
-          </button>
-          <p className={`form-status ${status}`} role="status" aria-live="polite">
-            {status === "sent" && "Message sent. I'll get back to you soon."}
-            {status === "error" && "The message didn't go through. Check your connection and try again, or use the email link above."}
+      <div className="wrap contact-grid">
+        <div className="contact-lead">
+          <p className="eyebrow">06 · Contact</p>
+          <h2 className="display">
+            Let's ship<br /><em>something.</em>
+          </h2>
+          <p>
+            Tell me what you're building. I reply within a day or two, or write to me directly at{" "}
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>.
           </p>
         </div>
-      </form>
+
+        <form ref={formRef} onSubmit={submit} className="form">
+          <label>
+            <span>Name</span>
+            <input name="name" type="text" autoComplete="name" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" autoComplete="email" required />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="5" required />
+          </label>
+          <div className="form-foot">
+            <button className="btn btn-solid" type="submit" disabled={status === "sending"}>
+              {status === "sending" ? "Sending message…" : "Send message"}
+            </button>
+            <p className={`form-status ${status}`} role="status" aria-live="polite">
+              {status === "sent" && "Message sent. I'll get back to you soon."}
+              {status === "error" && "The message didn't go through. Check your connection and try again, or use the email link above."}
+            </p>
+          </div>
+        </form>
+      </div>
     </section>
   );
 }
