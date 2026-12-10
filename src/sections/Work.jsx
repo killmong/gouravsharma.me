@@ -1,62 +1,83 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { projects } from "../content";
+import { gsap, prefersReducedMotion, useGsap, useMedia } from "../lib/motion";
+
+/* Each project is a shipping container crossing open water. On wide screens the
+   section pins and the containers slide past horizontally as you scroll. */
+
+function ContainerCard({ p, i }) {
+  const serial = String(100 + i * 37).padStart(3, "0");
+  return (
+    <article className="box" style={{ "--box": p.color }}>
+      <header className="box-top">
+        <span className="box-code">GSRU {p.tag} {serial}</span>
+        <span className="box-iso">45G1</span>
+      </header>
+      <a className="box-door" href={p.live} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
+        <img src={p.image} alt="" loading="lazy" />
+      </a>
+      <div className="box-body">
+        <h3>
+          <a href={p.live} target="_blank" rel="noopener noreferrer">{p.title}</a>
+        </h3>
+        <p>{p.summary}</p>
+        <p className="box-stack">{p.stack.join(" · ")}</p>
+        <div className="box-links">
+          <a href={p.live} target="_blank" rel="noopener noreferrer">Live site ↗</a>
+          {p.code && <a href={p.code} target="_blank" rel="noopener noreferrer">Source ↗</a>}
+        </div>
+      </div>
+    </article>
+  );
+}
 
 export default function Work() {
-  const previewRef = useRef(null);
-  const [active, setActive] = useState(null);
+  const root = useRef(null);
+  const wide = useMedia("(min-width: 900px)");
 
-  // the preview image follows the cursor on devices with a fine pointer
-  useEffect(() => {
-    const el = previewRef.current;
-    let x = 0, y = 0, cx = 0, cy = 0, raf;
-    const move = (e) => { x = e.clientX; y = e.clientY; };
-    const tick = () => {
-      cx += (x - cx) * 0.18;
-      cy += (y - cy) * 0.18;
-      if (el) el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      raf = requestAnimationFrame(tick);
-    };
-    window.addEventListener("pointermove", move);
-    raf = requestAnimationFrame(tick);
-    return () => { window.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
-  }, []);
+  useGsap(root, () => {
+    if (prefersReducedMotion() || !wide) return;
+    const track = root.current.querySelector(".work-track");
+    const distance = () => track.scrollWidth - window.innerWidth;
+
+    gsap.to(track, {
+      x: () => -distance(),
+      ease: "none",
+      scrollTrigger: {
+        trigger: root.current,
+        start: "top top",
+        end: () => `+=${distance()}`,
+        pin: true,
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      },
+    });
+    gsap.to(".work-wake", {
+      backgroundPositionY: "-600px", ease: "none",
+      scrollTrigger: { trigger: root.current, start: "top top", end: () => `+=${distance()}`, scrub: true },
+    });
+  }, [wide]);
 
   return (
-    <section id="work" className="section wrap">
-      <header className="section-head">
-        <h2>Selected work</h2>
-        <p>Things I've designed, built and shipped.</p>
-      </header>
+    <section id="work" className="work" ref={root}>
+      <div className="work-water" aria-hidden="true" />
+      <div className="work-wake" aria-hidden="true" />
 
-      <ul className="projects" onPointerLeave={() => setActive(null)}>
-        {projects.map((p, i) => (
-          <li
-            key={p.title}
-            className={`project ${active === i ? "is-active" : ""}`}
-            onPointerEnter={() => setActive(i)}
-          >
-            <img className="project-thumb" src={p.image} alt="" loading="lazy" />
-            <div className="project-main">
-              <h3>
-                <a href={p.live} target="_blank" rel="noopener noreferrer">{p.title}</a>
-              </h3>
-              <p>{p.summary}</p>
-            </div>
-            <p className="project-stack">{p.stack.join(", ")}</p>
-            <div className="project-links">
-              <a href={p.live} target="_blank" rel="noopener noreferrer">Live site</a>
-              {p.code && (
-                <a href={p.code} target="_blank" rel="noopener noreferrer">Source</a>
-              )}
-            </div>
-          </li>
-        ))}
-      </ul>
+      <div className="work-track">
+        <header className="work-head">
+          <p className="eyebrow">03 · Selected work</p>
+          <h2 className="display">
+            {String(projects.length).padStart(2, "0")} containers<br />on board.
+          </h2>
+          <p>Things I've designed, built and shipped. Each one is live: open it and look around.</p>
+          {wide && <p className="work-hint" aria-hidden="true">Keep scrolling →</p>}
+        </header>
 
-      <div className={`preview ${active !== null ? "is-on" : ""}`} ref={previewRef} aria-hidden="true">
-        {projects.map((p, i) => (
-          <img key={p.title} src={p.image} alt="" className={active === i ? "is-shown" : ""} />
-        ))}
+        {projects.map((p, i) => <ContainerCard key={p.title} p={p} i={i} />)}
+
+        <div className="work-end" aria-hidden="true">
+          <p>More in port soon.</p>
+        </div>
       </div>
     </section>
   );

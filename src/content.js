@@ -17,6 +17,8 @@ export const profile = {
 export const projects = [
   {
     title: "Directly",
+    tag: "DRCT", // container code shown on the card
+    color: "#d8432e",
     summary:
       "A distraction-free video viewer. Enter a channel and watch only its videos, with no recommendations pulling you elsewhere.",
     stack: ["React", "REST APIs"],
@@ -26,6 +28,8 @@ export const projects = [
   },
   {
     title: "Folio",
+    tag: "FOLI", // container code shown on the card
+    color: "#1f3a8a",
     summary:
       "A fintech portfolio site built for fast rendering and smooth, restrained animation.",
     stack: ["Next.js", "Tailwind CSS"],
@@ -35,6 +39,8 @@ export const projects = [
   },
   {
     title: "BlocVibe",
+    tag: "BLOC", // container code shown on the card
+    color: "#1e8c93",
     summary:
       "Agency website delivered for an Upwork client: services, case studies and testimonials, pixel-matched to the design.",
     stack: ["Next.js", "MERN"],
@@ -44,6 +50,8 @@ export const projects = [
   },
   {
     title: "PragatiHub",
+    tag: "PRGT", // container code shown on the card
+    color: "#e0901f",
     summary:
       "A Q&A platform for college students in the style of Stack Overflow, with posts, comments and a live feed.",
     stack: ["Next.js", "TypeScript", "MongoDB"],
@@ -53,12 +61,33 @@ export const projects = [
   },
   {
     title: "TextExtractor",
+    tag: "TXEX", // container code shown on the card
+    color: "#2f7d4f",
     summary:
       "Pulls text out of PDFs and scanned images with server-side OCR, then cleans and summarizes it.",
     stack: ["OCR", "AI summarization"],
     image: "images/projects/TextExtractor.png",
     live: "https://textextractor-two.vercel.app/",
     code: null,
+  },
+];
+
+// "What I build": the three kinds of work, shown on the navy section under the hero
+export const services = [
+  {
+    title: "Operations software",
+    text: "CRMs and transportation management systems that a team runs its day on: loads, customers, accounting, invoices and documents.",
+    items: ["Load and order management", "Credit, invoicing and payments", "PDF bills of lading and rate confirmations"],
+  },
+  {
+    title: "Integrations",
+    text: "Connecting your system to the services around it, built to survive retries, duplicates and the odd 3 a.m. outage.",
+    items: ["REST APIs and signed webhooks", "Queues, background jobs and reconciliation", "Excel and Google Sheets exports"],
+  },
+  {
+    title: "Websites and web apps",
+    text: "Fast, well-made sites and apps for clients, from the first wireframe to deployment, animated where it helps.",
+    items: ["Next.js and React", "Marketing sites and dashboards", "Core Web Vitals and accessibility"],
   },
 ];
 
