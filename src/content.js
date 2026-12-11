@@ -16,15 +16,15 @@ export const profile = {
 
 export const projects = [
   {
-    title: "Directly",
-    tag: "DRCT", // container code shown on the card
-    color: "#d8432e",
+    title: "Loadcast",
+    tag: "LDCT", // container code shown on the card
+    color: "#b4532f",
     summary:
-      "A distraction-free video viewer. Enter a channel and watch only its videos, with no recommendations pulling you elsewhere.",
-    stack: ["React", "REST APIs"],
-    image: "images/projects/directly.png",
-    live: "https://directly-eight.vercel.app/",
-    code: "https://github.com/killmong/Directly",
+      "A SaaS for freight brokers: upload a carrier list, fill in a load once, and every carrier at that port gets a personal email from your own Gmail. Teams, Stripe billing and one-click unsubscribe built in.",
+    stack: ["React", "FastAPI", "PostgreSQL", "Gmail API", "Stripe", "GSAP"],
+    image: "images/projects/loadcast.png",
+    live: "https://loadcast.onrender.com/",
+    code: "https://github.com/killmong/loadcast",
   },
   {
     title: "Folio",
